@@ -34,14 +34,8 @@ export interface GrupoMenu {
   items: (Boton & { apagado?: boolean; ayuda?: string })[]
 }
 
-// La "G" de Golondrina (escudo con la G), la misma marca que en los demás sistemas de tecnoros.ar.
-const SILUETA = `
-<svg viewBox="0 0 100 115" aria-hidden="true" class="silueta">
-  <path d="M50 6L89 19C89 62 80 92 50 110C20 92 11 62 11 19Z" fill="#0B1220" stroke="#22D3EE" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M66 40H42L32 50V70L42 80H58L66 72V62H52" fill="none" stroke="#F1F5F9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="66" cy="40" r="6" fill="#22D3EE"/>
-  <circle cx="52" cy="62" r="6" fill="#22D3EE"/>
-</svg>`
+// Logo de MSG Soluciones Digitales (el mismo de /msg-logo.png).
+const SILUETA = `<img src="/msg-logo.png" alt="MSG Soluciones Digitales" class="silueta" />`
 
 const ESTILOS = (o: OpcionesUI) => `
 :host { all: initial; }
@@ -54,12 +48,14 @@ const ESTILOS = (o: OpcionesUI) => `
 .raiz.detras { z-index: 40; }
 @media (min-width: ${o.anchoEscritorio}px) { .raiz { --g-abajo: ${o.abajoEscritorio}px; } }
 /* En celular el botón es más chico y va más pegado al borde: deja libre la columna de acciones de las filas. */
-@media (max-width: 639px) { .raiz { --g-lanzador: 48px; ${o.posicion === 'derecha' ? 'right' : 'left'}: ${Math.min(o.margenLateral, 12)}px; } .lanzador .silueta { width: 28px; height: 28px; } }
+@media (max-width: 639px) { .raiz { --g-lanzador: 48px; ${o.posicion === 'derecha' ? 'right' : 'left'}: ${Math.min(o.margenLateral, 12)}px; } .lanzador .silueta { width: 100%; height: 100%; } }
 .lanzador { width: var(--g-lanzador); height: var(--g-lanzador); flex-shrink: 0; border-radius: 50%; border: none; cursor: pointer; background: var(--g-color); color: var(--g-texto);
   box-shadow: 0 8px 24px rgba(0,0,0,.25); display: grid; place-items: center; transition: transform .2s; position: relative; }
 .lanzador:hover { transform: translateY(-2px) scale(1.04); }
 .lanzador:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #7aa7ff; outline-offset: 2px; }
-.lanzador .silueta { width: 34px; height: 34px; }
+.silueta { object-fit: cover; border-radius: 22%; display: block; }
+.lanzador { overflow: hidden; }
+.lanzador .silueta { width: 100%; height: 100%; border-radius: 50%; }
 .lanzador .punto { position: absolute; top: 4px; right: 4px; width: 12px; height: 12px; border-radius: 50%; background: #ffb020; border: 2px solid var(--g-fondo); display: none; }
 .lanzador.aviso .punto { display: block; }
 .panel { width: min(370px, calc(100vw - 32px)); background: var(--g-fondo); color: var(--g-tinta);
