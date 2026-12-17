@@ -19,7 +19,7 @@ export const asistente = new Golondrina({
   anchoEscritorio: 1024,
   margenArriba: 96, // el panel abierto no tapa el encabezado (botones Ingreso / Egreso)
   saludo:
-    '¡Hola! Soy Golondrina. Contame los movimientos como los dirías: «gasté 15 mil en madera», «vendí 32.500 en la feria». ' +
+    '¡Hola! Soy Golondrina, el asistente. Contame los movimientos como los dirías: «gasté 15 mil en madera», «vendí 32.500 en la feria». ' +
     'También preguntame «¿cuánto gané este mes?» o pedime «exportar a Excel». Con el uso aprendo tus costumbres y te las adelanto.',
 });
 
