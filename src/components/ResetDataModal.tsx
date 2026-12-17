@@ -117,10 +117,11 @@ export const ResetDataModal: React.FC<ResetDataModalProps> = ({
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="text-xs font-bold text-slate-900">
-                      Vaciar todo (Empezar de cero para producción)
+                      Borra todos tus movimientos
                     </h3>
-                    <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200 whitespace-nowrap">
-                      Recomendado al subir
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-rose-500 uppercase tracking-wide whitespace-nowrap">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-400" aria-hidden="true" />
+                      Recomendado antes de producción
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">

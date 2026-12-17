@@ -8,7 +8,8 @@ import {
   Search, 
   Trash2, 
   Edit2, 
-  Plus, 
+  ArrowUpRight,
+  ArrowDownRight,
   FileSpreadsheet,
   RotateCcw,
   AlertTriangle
@@ -138,7 +139,7 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
     if (type === 'ingreso') return 'bg-emerald-50 text-emerald-700 border-emerald-200/60';
     if (catId === 'compra_insumos' || catId.startsWith('insumos_')) return 'bg-blue-50 text-blue-700 border-blue-200/60';
     if (catId === 'corte_laser') return 'bg-orange-50 text-orange-700 border-orange-200/60';
-    if (catId === 'nafta' || catId === 'nafta_movilidad') return 'bg-red-50 text-red-700 border-red-200/60';
+    if (catId === 'nafta' || catId === 'nafta_movilidad') return 'bg-teal-50 text-teal-700 border-teal-200/60';
     if (catId === 'canon_feria') return 'bg-purple-50 text-purple-700 border-purple-200/60';
     return 'bg-slate-100 text-slate-700 border-slate-200';
   };
@@ -150,16 +151,7 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
         
         {/* Top bar: Title + Action buttons (hasta 1280 px los botones van en su propia fila: antes «Egreso» caía solo a una segunda línea) */}
-        <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900 tracking-tight">
-              Historial de Movimientos
-            </h2>
-            <p className="text-xs text-slate-500">
-              Consulta, filtra y edita tus compras de insumos, corte láser, nafta, ferias y ventas
-            </p>
-          </div>
-
+        <div className="flex flex-col xl:flex-row items-start xl:items-center justify-end gap-3">
           <div className="flex items-center gap-2 w-full xl:w-auto flex-wrap">
             <button
               onClick={onExportCSV}
@@ -173,14 +165,14 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
               onClick={() => onOpenTransactionModal('ingreso')}
               className="flex items-center gap-1.5 min-h-10 px-3.5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-xs transition-all active:scale-95"
             >
-              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Ingreso</span>
             </button>
             <button
               onClick={() => onOpenTransactionModal('egreso')}
               className="flex items-center gap-1.5 min-h-10 px-3.5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 rounded-xl shadow-xs transition-all active:scale-95"
             >
-              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Egreso</span>
             </button>
           </div>
