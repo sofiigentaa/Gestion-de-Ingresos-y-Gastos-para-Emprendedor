@@ -228,7 +228,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     if (type === 'ingreso') return 'bg-emerald-50 text-emerald-700 border-emerald-200/60';
     if (catId === 'compra_insumos' || catId.startsWith('insumos_')) return 'bg-blue-50 text-blue-700 border-blue-200/60';
     if (catId === 'corte_laser') return 'bg-orange-50 text-orange-700 border-orange-200/60';
-    if (catId === 'nafta' || catId === 'nafta_movilidad') return 'bg-red-50 text-red-700 border-red-200/60';
+    if (catId === 'nafta' || catId === 'nafta_movilidad') return 'bg-teal-50 text-teal-700 border-teal-200/60';
     if (catId === 'canon_feria') return 'bg-purple-50 text-purple-700 border-purple-200/60';
     return 'bg-slate-100 text-slate-700 border-slate-200';
   };
@@ -470,15 +470,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <Sparkles className="w-4 h-4 text-indigo-300" />
                 Registro Rápido
               </h3>
-              <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-indigo-800 text-indigo-200 border border-indigo-700/50">
-                Directo
-              </span>
             </div>
 
             <form onSubmit={handleQuickSubmit} className="space-y-4" noValidate>
               {/* Type Switcher */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-indigo-300 uppercase tracking-widest">
+                <label className="text-[11px] font-bold text-indigo-200 uppercase tracking-widest">
                   Tipo de Operación
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -489,10 +486,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     className={`py-2.5 rounded-xl font-bold text-xs transition-all shadow-xs ${
                       quickType === 'ingreso'
                         ? 'bg-emerald-500 text-white shadow-md ring-2 ring-emerald-400/50'
-                        : 'bg-indigo-950/60 text-indigo-300 hover:bg-indigo-800/80 border border-indigo-700/40'
+                        : 'bg-indigo-950/60 text-indigo-200 hover:bg-indigo-800/80 border border-indigo-700/40'
                     }`}
                   >
-                    💰 Ingreso (Venta)
+                    <span className="inline-flex items-center justify-center gap-1.5"><ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /> Ingreso (Venta)</span>
                   </button>
                   <button 
                     type="button" 
@@ -501,17 +498,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     className={`py-2.5 rounded-xl font-bold text-xs transition-all shadow-xs ${
                       quickType === 'egreso'
                         ? 'bg-white text-indigo-950 shadow-md ring-2 ring-white/50'
-                        : 'bg-indigo-950/60 text-indigo-300 hover:bg-indigo-800/80 border border-indigo-700/40'
+                        : 'bg-indigo-950/60 text-indigo-200 hover:bg-indigo-800/80 border border-indigo-700/40'
                     }`}
                   >
-                    💸 Egreso (Insumo)
+                    <span className="inline-flex items-center justify-center gap-1.5"><ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" /> Egreso (Insumo)</span>
                   </button>
                 </div>
               </div>
 
               {/* Concept / Detail */}
               <div className="space-y-1">
-                <label htmlFor="quick-desc" className="text-[11px] font-bold text-indigo-300 uppercase tracking-widest">
+                <label htmlFor="quick-desc" className="text-[11px] font-bold text-indigo-200 uppercase tracking-widest">
                   Concepto / Detalle
                 </label>
                 <input 
@@ -520,13 +517,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   maxLength={LIMITES.concepto}
                   onChange={(e) => setQuickDesc(e.target.value)}
                   placeholder={quickType === 'egreso' ? 'Ej: Madera MDF, Vinilo, Cola, Tornillos' : 'Ej: Venta en feria, Pedido'}
-                  className="w-full bg-indigo-950/70 border border-indigo-800/80 rounded-xl p-3 text-sm text-white placeholder-indigo-400/70 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                  className="w-full bg-indigo-950/70 border border-indigo-800/80 rounded-xl p-3 text-sm text-white placeholder-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
                 />
               </div>
 
               {/* Category */}
               <div className="space-y-1">
-                <label htmlFor="quick-category" className="text-[11px] font-bold text-indigo-300 uppercase tracking-widest">
+                <label htmlFor="quick-category" className="text-[11px] font-bold text-indigo-200 uppercase tracking-widest">
                   Categoría
                 </label>
                 <select 
@@ -545,7 +542,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               {/* Amount & Payment Method */}
               <div className="grid grid-cols-2 gap-3 items-start">
                 <div className="space-y-1.5 flex flex-col">
-                  <label htmlFor="quick-amount" className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider whitespace-nowrap h-5 flex items-center">
+                  <label htmlFor="quick-amount" className="text-[11px] font-bold text-indigo-200 uppercase tracking-wider whitespace-nowrap h-5 flex items-center">
                     Monto ({currencySymbol})
                   </label>
                   <input 
@@ -562,11 +559,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     aria-invalid={quickError ? true : undefined}
                     aria-describedby={quickError ? 'quick-error' : undefined}
                     placeholder="0"
-                    className="h-11 w-full bg-indigo-950/70 border border-indigo-800/80 rounded-xl px-3 text-white placeholder-indigo-400/70 focus:outline-none focus:ring-2 focus:ring-indigo-400 font-mono text-sm font-bold"
+                    className="h-11 w-full bg-indigo-950/70 border border-indigo-800/80 rounded-xl px-3 text-white placeholder-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 font-mono text-sm font-bold"
                   />
                 </div>
                 <div className="space-y-1.5 flex flex-col">
-                  <label htmlFor="quick-payment" className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider whitespace-nowrap h-5 flex items-center">
+                  <label htmlFor="quick-payment" className="text-[11px] font-bold text-indigo-200 uppercase tracking-wider whitespace-nowrap h-5 flex items-center">
                     Medio de Pago
                   </label>
                   <select 
@@ -606,10 +603,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <span>¡REGISTRADO CON ÉXITO!</span>
                   </>
                 ) : (
-                  <>
-                    <Plus className="w-4 h-4" aria-hidden="true" />
-                    <span>GUARDAR REGISTRO</span>
-                  </>
+                  <span>GUARDAR REGISTRO</span>
                 )}
               </button>
             </form>
@@ -617,7 +611,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onOpenTransactionModal(quickType, quickCategoryId)}
-              className="mt-3 text-center text-xs text-indigo-300 hover:text-white underline"
+              className="mt-3 text-center text-xs text-indigo-200 hover:text-white underline"
             >
               Abrir formulario completo (fecha, proveedor y N° de ticket) &rarr;
             </button>

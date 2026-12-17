@@ -23,7 +23,7 @@ export const DEFAULT_CATEGORIES: CategoryOption[] = [
     name: 'Nafta',
     type: 'egreso',
     icon: 'Fuel',
-    color: '#dc2626', // Red-600
+    color: '#0d9488', // Teal-600 (el rojo queda reservado para 'egreso')
     subcategories: ['Nafta / Combustible', 'Peajes'],
   },
   {

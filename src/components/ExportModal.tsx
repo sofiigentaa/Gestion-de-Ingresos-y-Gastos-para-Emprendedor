@@ -233,10 +233,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               </div>
               <div className="flex-1">
                 <h3 className="text-xs font-bold text-slate-900">
-                  Restablecer Datos del Sistema
+                  Borra todos tus movimientos
                 </h3>
                 <p className="text-[11px] text-slate-600 mt-0.5">
-                  Vacía los movimientos de prueba para empezar de cero en producción o recarga los ejemplos.
+                  Dejá la cuenta vacía para empezar a cargar tus movimientos reales desde cero.
                 </p>
                 <div className="mt-3">
                   <button

@@ -87,10 +87,7 @@ export const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
       {/* Header & Type Toggle */}
       <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-800 tracking-tight flex items-center gap-2">
-            {filterType === 'egreso' ? 'Desglose por Categorías & Insumos' : 'Desglose de Ingresos por Categoría'}
-          </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-sm text-slate-500">
             {filterType === 'egreso'
               ? 'Control detallado de compras de insumos (madera, vinilo, cola, clavos, tornillos), corte láser, nafta y ferias'
               : 'De dónde vienen los ingresos: ventas en ferias y trabajos personalizados por encargue'}

@@ -7,9 +7,8 @@ import { CategoryIcon } from './CategoryIcon';
 import { 
   ChevronLeft, 
   ChevronRight, 
-  Plus, 
-  TrendingUp, 
-  TrendingDown, 
+  ArrowUpRight,
+  ArrowDownRight,
   Wallet,
   Clock,
   Trash2,
@@ -90,21 +89,21 @@ export const DailyView: React.FC<DailyViewProps> = ({
   const daysInCalMonth = new Date(calYear, calMonth, 0).getDate();
 
   // Transactions mapped by day for activity dots
-  const dayActivityMap: Record<string, { hasIncome: boolean; hasExpense: boolean; count: number }> = {};
+  const dayActivityMap: Record<string, { hasIncome: boolean; hasExpense: boolean; count: number; income: number; expense: number }> = {};
   transactions.forEach((t) => {
     if (!dayActivityMap[t.date]) {
-      dayActivityMap[t.date] = { hasIncome: false, hasExpense: false, count: 0 };
+      dayActivityMap[t.date] = { hasIncome: false, hasExpense: false, count: 0, income: 0, expense: 0 };
     }
     dayActivityMap[t.date].count += 1;
-    if (t.type === 'ingreso') dayActivityMap[t.date].hasIncome = true;
-    if (t.type === 'egreso') dayActivityMap[t.date].hasExpense = true;
+    if (t.type === 'ingreso') { dayActivityMap[t.date].hasIncome = true; dayActivityMap[t.date].income += t.amount; }
+    if (t.type === 'egreso') { dayActivityMap[t.date].hasExpense = true; dayActivityMap[t.date].expense += t.amount; }
   });
 
   const getCategoryBadgeClass = (catId: string, type: TransactionType) => {
     if (type === 'ingreso') return 'bg-emerald-50 text-emerald-700 border-emerald-200/60';
     if (catId === 'compra_insumos' || catId.startsWith('insumos_')) return 'bg-blue-50 text-blue-700 border-blue-200/60';
     if (catId === 'corte_laser') return 'bg-orange-50 text-orange-700 border-orange-200/60';
-    if (catId === 'nafta' || catId === 'nafta_movilidad') return 'bg-red-50 text-red-700 border-red-200/60';
+    if (catId === 'nafta' || catId === 'nafta_movilidad') return 'bg-teal-50 text-teal-700 border-teal-200/60';
     if (catId === 'canon_feria') return 'bg-purple-50 text-purple-700 border-purple-200/60';
     return 'bg-slate-100 text-slate-700 border-slate-200';
   };
@@ -159,20 +158,6 @@ export const DailyView: React.FC<DailyViewProps> = ({
           >
             Ir a Hoy
           </button>
-          <button
-            onClick={() => onOpenTransactionModal('ingreso', selectedDate)}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-xs transition-all active:scale-95"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Ingreso Día</span>
-          </button>
-          <button
-            onClick={() => onOpenTransactionModal('egreso', selectedDate)}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 rounded-xl shadow-xs transition-all active:scale-95"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Egreso Día</span>
-          </button>
         </div>
       </div>
 
@@ -186,7 +171,7 @@ export const DailyView: React.FC<DailyViewProps> = ({
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
-                <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />
                 <span>{esHoy ? 'Ingresos Hoy' : 'Ingresos del Día'}</span>
               </div>
               <p className="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">
@@ -196,7 +181,7 @@ export const DailyView: React.FC<DailyViewProps> = ({
 
             <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
-                <TrendingDown className="w-3.5 h-3.5 text-rose-600" />
+                <ArrowDownRight className="w-3.5 h-3.5 text-rose-600" />
                 <span>{esHoy ? 'Egresos Hoy' : 'Egresos del Día'}</span>
               </div>
               <p className="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">
@@ -256,14 +241,14 @@ export const DailyView: React.FC<DailyViewProps> = ({
                     onClick={() => onOpenTransactionModal('ingreso', selectedDate)}
                     className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                     <span>Registrar Ingreso</span>
                   </button>
                   <button
                     onClick={() => onOpenTransactionModal('egreso', selectedDate)}
                     className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl border border-rose-200"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <ArrowDownRight className="w-3.5 h-3.5" />
                     <span>Registrar Egreso</span>
                   </button>
                 </div>
@@ -385,6 +370,12 @@ export const DailyView: React.FC<DailyViewProps> = ({
                     aria-pressed={isSelected}
                     aria-current={isToday ? 'date' : undefined}
                     aria-label={`${formatFullDateSpanish(cellDate)}${activity ? `, ${activity.count} ${activity.count === 1 ? 'movimiento' : 'movimientos'}` : ''}`}
+                    title={activity
+                      ? [
+                          activity.hasIncome ? `Ingresos: ${formatCurrency(activity.income, currencySymbol)}` : null,
+                          activity.hasExpense ? `Egresos: ${formatCurrency(activity.expense, currencySymbol)}` : null,
+                        ].filter(Boolean).join(' · ')
+                      : undefined}
                     className={`h-10 rounded-xl flex flex-col items-center justify-center relative transition-all text-xs font-medium ${
                       isSelected
                         ? 'bg-indigo-600 text-white font-bold shadow-md ring-2 ring-indigo-300'
@@ -397,10 +388,16 @@ export const DailyView: React.FC<DailyViewProps> = ({
                     {activity && (
                       <div className="flex items-center gap-0.5 mt-0.5">
                         {activity.hasIncome && (
-                          <span className={`w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-emerald-500'}`} />
+                          <span
+                            title={`Ingresos: ${formatCurrency(activity.income, currencySymbol)}`}
+                            className={`w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-emerald-500'}`}
+                          />
                         )}
                         {activity.hasExpense && (
-                          <span className={`w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-rose-500'}`} />
+                          <span
+                            title={`Egresos: ${formatCurrency(activity.expense, currencySymbol)}`}
+                            className={`w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-rose-500'}`}
+                          />
                         )}
                       </div>
                     )}

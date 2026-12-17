@@ -316,7 +316,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     setAmount(e.target.value);
                     if (errorMonto) setErrorMonto('');
                   }}
-                  className="w-full pl-9 pr-4 py-2.5 text-lg font-mono font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder:text-slate-300"
+                  className="w-full h-12 pl-9 pr-4 text-lg font-mono font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder:text-slate-300"
                   autoFocus={!editingTransaction}
                 />
               </div>
@@ -347,7 +347,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     setDate(e.target.value);
                     if (errorFecha) setErrorFecha('');
                   }}
-                  className="w-full pl-10 pr-3 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                  className="w-full h-12 pl-10 pr-3 text-base font-semibold text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
                 />
               </div>
               {errorFecha && (
@@ -526,7 +526,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
             <div>
               <label htmlFor="input-receipt-num" className="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wider">
-                N° Ticket / Factura (Opcional)
+                N° Ticket / Factura
               </label>
               <input
                 type="text"
@@ -537,6 +537,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 onChange={(e) => setReceiptNumber(e.target.value)}
                 className="w-full px-3 py-2.5 text-xs text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono"
               />
+              <p className="mt-1 text-[11px] text-slate-400">Opcional</p>
             </div>
           </div>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyRound, Lock, LogIn } from 'lucide-react';
+import { KeyRound, Lock, LogIn, TreePine } from 'lucide-react';
 import { sendPasswordReset, signIn, updatePassword } from '../lib/supabase';
 import { BRAND } from '../config/brand';
 
@@ -14,7 +14,9 @@ const linkClass = 'text-xs font-semibold text-indigo-600 hover:underline';
 const Encabezado: React.FC<{ texto: string }> = ({ texto }) => (
   <>
     <div className="flex items-center gap-3">
-      <img src={BRAND.logo} alt={`${BRAND.name} Logo`} className="w-12 h-12 rounded-xl object-cover border border-slate-200" />
+      <div className="w-12 h-12 rounded-xl bg-amber-700 flex items-center justify-center text-white border border-amber-600/30" aria-hidden="true">
+        <TreePine className="w-6 h-6" />
+      </div>
       <div>
         <h1 className="text-lg font-extrabold uppercase tracking-tight text-slate-900 leading-tight">{BRAND.name}</h1>
         <p className="text-[11px] font-bold uppercase tracking-widest text-amber-600">{BRAND.tagline}</p>

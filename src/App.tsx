@@ -55,6 +55,9 @@ import {
   Download, 
   RotateCcw,
   Plus, 
+  ArrowUpRight,
+  ArrowDownRight,
+  TreePine,
   ChevronLeft, 
   ChevronRight, 
   Menu, 
@@ -400,7 +403,7 @@ export default function App() {
   const viewTitles: Record<string, { title: string; subtitle: string }> = {
     dashboard: {
       title: 'Vista General',
-      subtitle: `Resumen de ingresos, egresos y balance para ${getMonthLabel(selectedMonth)}`,
+      subtitle: 'Resumen de ingresos, egresos y balance',
     },
     daily: {
       title: 'Registro Diario',
@@ -409,12 +412,12 @@ export default function App() {
     categories:
       tipoCategorias === 'egreso'
         ? {
-            title: 'Desglose de Egresos & Rubros',
-            subtitle: 'Insumos (Madera, Vinilo, Cola, Clavos, Tornillos), Corte Láser, Nafta y Feria',
+            title: 'Desglose por Categorías',
+            subtitle: 'Egresos por categoría: insumos, corte láser, nafta y feria',
           }
         : {
-            title: 'Desglose de Ingresos & Rubros',
-            subtitle: 'Ventas en ferias y trabajos personalizados por encargue',
+            title: 'Desglose por Categorías',
+            subtitle: 'Ingresos por categoría: ventas en ferias y encargues',
           },
     history: {
       title: 'Historial de Movimientos',
@@ -442,12 +445,9 @@ export default function App() {
         {/* Marca del negocio (src/config/brand.ts) */}
         <div className="p-5 border-b border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img 
-              src={BRAND.logo} 
-              alt={`${BRAND.name} Logo`} 
-              referrerPolicy="no-referrer"
-              className="w-11 h-11 rounded-xl object-cover border border-slate-700/80 shadow-md shadow-amber-950/20 shrink-0"
-            />
+            <div className="w-11 h-11 rounded-xl bg-amber-700 flex items-center justify-center text-white border border-amber-600/40 shadow-md shadow-amber-950/20 shrink-0" aria-hidden="true">
+              <TreePine className="w-6 h-6" />
+            </div>
             <div className="min-w-0">
               <h2 className="text-base font-extrabold tracking-tight text-white uppercase leading-tight truncate">
                 {BRAND.name}
@@ -536,7 +536,7 @@ export default function App() {
               }`} 
             />
             <Boxes className="w-4 h-4 shrink-0" />
-            <span>Insumos & Categorías</span>
+            <span>Categorías</span>
           </button>
 
           <button
@@ -639,6 +639,22 @@ export default function App() {
             </div>
           </div>
         </div>
+
+        {/* Footer: autoría */}
+        <div className="px-4 pb-4 shrink-0">
+          <p className="text-[10px] leading-snug text-slate-500 text-center">
+            Hecho por MSG soluciones digitales
+            <br />
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=msgsolucionesdigitales%40gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 hover:text-amber-400 underline break-all"
+            >
+              msgsolucionesdigitales@gmail.com
+            </a>
+          </p>
+        </div>
         </div>
       </aside>
 
@@ -709,7 +725,7 @@ export default function App() {
                 id="btn-header-add-income"
                 className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-xs transition-all active:scale-95"
               >
-                <Plus className="w-3.5 h-3.5 shrink-0" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                 <span>Ingreso</span>
               </button>
               <button
@@ -717,7 +733,7 @@ export default function App() {
                 id="btn-header-add-expense"
                 className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 rounded-xl shadow-xs transition-all active:scale-95"
               >
-                <Plus className="w-3.5 h-3.5 shrink-0" />
+                <ArrowDownRight className="w-3.5 h-3.5 shrink-0" />
                 <span>Egreso</span>
               </button>
             </div>
@@ -927,11 +943,9 @@ export default function App() {
       <div className="hidden print:block fixed inset-0 bg-white p-8 z-50 text-black">
         <div className="border-b pb-4 mb-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <img 
-              src={BRAND.logo} 
-              alt={`${BRAND.name} Logo`} 
-              className="w-12 h-12 rounded-lg object-cover border"
-            />
+            <div className="w-12 h-12 rounded-lg border border-amber-200 bg-amber-700 flex items-center justify-center text-white">
+              <TreePine className="w-6 h-6" />
+            </div>
             <div>
               <p className="text-xl font-black uppercase tracking-tight">{BRAND.name} - {BRAND.tagline}</p>
               <p className="text-xs text-gray-600">Período: {getMonthLabel(selectedMonth)}</p>
