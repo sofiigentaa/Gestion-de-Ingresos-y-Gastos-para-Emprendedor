@@ -11,6 +11,7 @@ import { extraerRubro, interpretarMovimiento, rubrosConocidos } from './movimien
  */
 export const asistente = new Golondrina({
   app: 'germania-finanzas',
+  nombre: 'Asistente',
   acciones: [],
   colorPrimario: '#b45309', // ámbar madera, como la marca
   abajo: 88, // por encima de la barra inferior en celular y tablet
@@ -19,7 +20,7 @@ export const asistente = new Golondrina({
   anchoEscritorio: 1024,
   margenArriba: 96, // el panel abierto no tapa el encabezado (botones Ingreso / Egreso)
   saludo:
-    '¡Hola! Soy Golondrina, el asistente. Contame los movimientos como los dirías: «gasté 15 mil en madera», «vendí 32.500 en la feria». ' +
+    '¡Hola! Soy tu asistente. Contame los movimientos como los dirías: «gasté 15 mil en madera», «vendí 32.500 en la feria». ' +
     'También preguntame «¿cuánto gané este mes?» o pedime «exportar a Excel». Con el uso aprendo tus costumbres y te las adelanto.',
 });
 
